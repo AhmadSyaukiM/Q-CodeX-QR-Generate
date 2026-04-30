@@ -79,13 +79,6 @@ This project is built with:
 
 ---
 
-## 📸 Preview
-
-> Clean interface + instant result
-
-![Preview](./assets/preview.png)
-
----
 
 ## 🚀 Getting Started
 
