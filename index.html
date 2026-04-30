@@ -1,0 +1,236 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <title>Q-CodeX - QR Generator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap and Icon Libraries -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <link rel="stylesheet" href="/css/style.css">
+  </head>
+
+  <body>
+  <!-- NAVBAR -->
+  <div class="navbar-wrapper">
+    <nav class="custom-navbar">
+      <div class="nav-left">
+      <img src="assets/qr_logo.png" alt="Q-CodeX Logo" class="logo-img">
+      <span class="logo-text">Q-CodeX</span>
+      </div>
+      <ul class="nav-menu">
+        <li>
+          <a href="#home" class="active">
+            <svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 24 24">
+              <path d="m21.55 8.17-9-6c-.34-.22-.77-.22-1.11 0l-8.99 6c-.28.19-.45.5-.45.83v11c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-.33-.17-.65-.45-.83M4 20V9.54l8-5.33 8 5.33V20z"></path>
+              <path d="M6 16h12v2H6z"></path>
+            </svg>
+            <span id="navHome">Home</span>
+          </a>
+        </li>
+        <li><a href="#about"><i class="bx bx-info-circle"></i><span id="navAbout">About</span></a></li>
+        <li><a href="#footer"><i class="bx bx-envelope"></i><span id="navContact">Contact</span></a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-dropdown">
+          <div class="lang-selected" onclick="toggleLangMenu()">
+            <i class="bx bx-globe"></i>
+            <span id="currentLang">ID</span>
+            <i class="bx bx-chevron-down"></i>
+          </div>
+          <div class="lang-menu" id="langMenu">
+            <div onclick="setLanguage('id')">🇮🇩 Indonesia</div>
+            <div onclick="setLanguage('en')">🇺🇸 English</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </div>
+  <!-- MAIN QR PAGE-->
+  <div id="home" class="main-wrapper">
+    <div class="main-card">
+
+      <div class="container main-section">
+        <div class="row align-items-start">
+
+          <div class="col-md-6 left-content">
+            <h1 id="titleText" class="title mb-1 h1-main">Create QR Code</h1>
+                <h5 class="text-muted mb-2 h1-sec-main">
+                  <span id="inText" class="text-in">in</span>
+                  <span id="subtitleText" class="text-seconds">Seconds</span>
+                </h5>         
+                  <p id="descText" class="text-muted mb-4 text-description">
+                Generate QR codes for URL or Email Instantly fast, easy to use, and completely free !
+              </p>
+              <!-- SELECT CATEGORY -->
+              <div class="type-wrapper">
+                <button id="btnURL" class="type-btn active" onclick="selectType('url')">
+                  <i class="bx bx-link"></i> URL
+                </button>
+                <button id="btnEmail" class="type-btn" onclick="selectType('email')">
+                  <i class="bx bx-envelope bx-wiggle"></i> Email
+                </button>
+              </div>
+              <!-- INPUT FIELD -->
+            <div class="input-icon-wrapper mb-3">
+                <i id="inputIcon" class="bx bx-link"></i>
+                <input 
+                  type="text" 
+                  id="mainInput" 
+                  class="form-control custom-input-field" 
+                  placeholder="https://example.com"
+                >
+              </div>
+              <!-- GENERATE QR CODE SIDE -->
+              <button id="generateBtn" class="btn generate-btn w-100" onclick="generateQR()">
+                <i  class="bx bx-qr-scan"></i> Generate QR Code
+              </button>
+              <p id="error" class="text-danger mt-2"></p>
+            </div>
+               <div class="col-md-6 mt-4 mt-md-0">
+            <div class="qr-card show-preview" id="qr-section">
+              <!-- SKELETON FOR LOAD EFFECT -->
+              <div id="skeleton" style="display:none;">
+                <div class="skeleton-box"></div>
+                <p class="mt-2">Generating QR Code...</p>
+              </div>
+              <div id="qrcode" class="qr-preview" style="display:none;"></div>
+              <div id="downloadWrapper" style="display:none; margin-top:15px; width:200px;">
+            <div class="download-group">
+              <div class="download-btn">
+                <i class="bx bx-download"></i>
+                <span>Download QR</span>
+                <div class="divider"></div>
+                <i class="bx bx-chevron-down arrow"></i>
+              </div>
+              <div class="download-menu">
+                <div onclick="downloadQR('png')">Download PNG</div>
+                <div onclick="downloadQR('jpg')">Download JPG</div>
+              </div>
+            </div>
+          </div>  
+          </div>
+              <!-- NOTE -->
+              <div class="note" id="note">
+              <i class="bx bx-info-circle"></i>
+              <span id="noteText">QR Code will appear here after generation</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- ABOUT PAGE -->
+       <section class="about" id="about">
+  <div class="about-overlay">
+    <div class="main-wrapper">
+      <div class="main-card about-card">
+
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-md-6 about-img text-center order-1 order-md-1">
+              <img src="./assets/qr_about.png" alt="About Image">
+            </div>
+            <div class="col-md-6 about-text order-2 order-md-2">
+              <h6 id="aboutTitle" class="about-label">About us</h6>
+              <h2 id="aboutHeading" class="about-title">
+                We help you create QR codes easily
+              </h2>
+              <p id="aboutDesc" class="about-desc">
+                Q-CodeX is a simple and fast QR Code generator designed to help users create QR codes instantly. With a clean interface and powerful features, you can generate QR codes for URLs or Emails in seconds without any hassle.
+              </p>
+            <div class="about-buttons">
+              <a href="#qr-section" class="about-btn">
+                <span>Try it Now !</span>
+                <div class="icon-circle">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 9h3v6c0 1.65-1.35 3-3 3H4v2h8c2.76 0 5-2.24 5-5V9h3l-4-5z"></path>
+                  </svg>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <!-- FOOTER PAGE -->
+    <footer class="footer" id="footer">
+    <div class="footer-container">
+        <div class="footer-brand">
+            <div class="footer-logo">
+              <img src="assets/qr_logo.png" alt="logo">
+              <h3>Q-CodeX</h3>
+            </div>
+          <div class="footer-buttons">
+            <a href="#qr-section" class="footer-btn primary">
+              Try Q-CodeX
+            </a>
+            <button class="footer-btn secondary" data-bs-toggle="modal" data-bs-target="#demoModal">
+              Watch Demo
+            </button>
+          </div>
+          <div class="footer-social">
+            <a href="https://www.instagram.com/ahmdsyauki.m" target="_blank">
+              <i class="bx bxl-instagram"></i>
+            </a>
+            <a href="https://www.facebook.com/share/1awudRzs2r/" target="_blank">
+              <i class="bx bxl-facebook"></i>
+            </a>
+            <a href="mailto:ahmdsyaukim@gmail.com">
+              <i class="bx bx-at"></i>
+            </a>
+            <a href="https://github.com/AhmadSyaukiM" target="_blank">
+              <i class="bx bxl-github"></i>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h6 id="footerPlatform">Platform</h6>
+            <a href="#">QR Generator</a>
+            <a href="#">Web App</a>
+          </div>
+          <div class="footer-col">
+            <h6 id="footerCompany">Q-CodeX</h6>
+            <a href="#">About</a>
+            <a href="#">Features</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-col">
+            <h6 id="footerResources">Resources</h6>
+            <a href="#">Documentation</a>
+            <a href="#">Blog</a>
+            <a href="#">Support</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 Q-CodeX. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="#">Terms</a>
+          <a href="#">Privacy</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </footer>
+    <div class="modal fade" id="demoModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-0">
+        <video width="100%" height="400" controls>
+          <source src="/assets/demotesting.mp4" type="video/mp4">
+          Browser anda tidak mendukung video.
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+    <script src="/js/app.js"></script>
+  </body>
+  </html>
